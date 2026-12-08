@@ -58,6 +58,12 @@ def type_text(layout: ParsedLayout, keys: str) -> str:
         ("ka.D", "કડ઼"),
         ("kaa.D", "કાડ઼"),
         ("k.D", "ક્ડ઼"),
+        ("fANaso", "ફાણસો"),
+        ("faaNaso", "ફાણસો"),
+        ("phANaso", "ફાણસો"),
+        ("fariyAd", "ફરિયાદ"),
+        ("gAfal", "ગાફલ"),
+        ("sarf", "સર્ફ"),
         ("kem Cho, majAmAM?", "કેમ છો, મજામાં?"),
     ],
 )

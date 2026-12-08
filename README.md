@@ -1,7 +1,7 @@
 # gujarati-phonetic-linux
 
 Type Gujarati by sound in the Linux apps of a Chromebook (LibreOffice,
-ONLYOFFICE and other desktop apps), exactly as with the **Gujarati Phonetic**
+ONLYOFFICE and other desktop apps), as with the **Gujarati Phonetic**
 keyboard of ChromeOS: `kem Cho` gives **કેમ છો**.
 
 ## The problem
@@ -19,9 +19,10 @@ keyboard of ChromeOS: `kem Cho` gives **કેમ છો**.
   [open ONLYOFFICE bug](https://community.onlyoffice.com/t/keyboard-input-methods-don-t-work-on-linux-applications-of-onlyoffice/10752).
 
 This package is Google's ChromeOS Gujarati Phonetic keyboard for Linux: the
-same engine and the same rules, as an IBus input method. The engine is a Python
-port of Google's code (google-input-tools, Apache 2.0), tested to give the same
-text as Google's code, key by key, on 41,844 typed sequences.
+same engine and the same rules, with [three fixes](#fixes-of-googles-layout) (`y`,
+`D` and `f`), as an IBus input method. The engine is a Python port of Google's
+code (google-input-tools, Apache 2.0), tested to give the same text as Google's
+code with the fixed rules, key by key, on 41,844 typed sequences.
 
 ## What is installed, and why
 

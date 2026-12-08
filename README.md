@@ -21,7 +21,7 @@ keyboard of ChromeOS: `kem Cho` gives **કેમ છો**.
 This package is Google's ChromeOS Gujarati Phonetic keyboard for Linux: the
 same engine and the same rules, as an IBus input method. The engine is a Python
 port of Google's code (google-input-tools, Apache 2.0), tested to give the same
-text as Google's code, key by key, on 41,792 typed sequences.
+text as Google's code, key by key, on 41,820 typed sequences.
 
 ## What is installed, and why
 
@@ -165,7 +165,7 @@ has no Gujarati digits and no ।).
 
 - `src/gujarati_phonetic/data/gu_phone.json`: the layout's 210 rules, as data.
 - `tests/data/google_oracle.json.gz`: what Google's engine commits and shows
-  after each key of 41,792 sequences. These are all the 95 keys, all pairs and
+  after each key of 41,820 sequences. These are all the 95 keys, all pairs and
   triples of the phonetic keys, common words with Space and Backspace, and
   random typing.
 
@@ -187,14 +187,20 @@ The Python package (`src/gujarati_phonetic/`) has these parts:
 `tests/lib/test_google_parity.py` replays every reference sequence and
 requires the same result as Google's engine at every key.
 
-### Fix of Google's layout
+### Fixes of Google's layout
 
 In Google's `gu_phone.js`, the rules for a consonant followed by `y` are
 commented out. The nukta rules after them were written with a lowercase `y`
 where the key of every other nukta letter is capital (`R q G z J f Y`). As a
 result, `vidyArthI` gave વિદ્ય઼આર્થી, and વિદ્યાર્થી could not be typed. The
 generator splits each of these three rules into two: `y` gives ય and `Y`
-gives ય઼. The reference data is produced with the fixed rules, so the
+gives ય઼.
+
+The rules for a consonant followed by `.D` (ડ઼) do not escape the dot, so it
+matched any key: `vaDodarA` gave વ્ડ઼ઓદરા instead of વડોદરા. The generator
+escapes the dot in these three rules.
+
+The reference data is produced with the fixed rules, so the
 port still matches Google's engine.
 
 ## Development

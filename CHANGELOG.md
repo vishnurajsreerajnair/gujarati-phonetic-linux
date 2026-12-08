@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `D` after a consonant and `a` gives ડ (`vaDodarA` વડોદરા, `gaaDii` ગાડી), no longer a joined ડ઼ (fix of Google's layout).
+
 ## [1.0.0] - 2026-11-21
 
 - Gujarati phonetic keyboard for the Linux apps of a Chromebook (IBus), typing exactly as Google's ChromeOS Gujarati Phonetic keyboard.

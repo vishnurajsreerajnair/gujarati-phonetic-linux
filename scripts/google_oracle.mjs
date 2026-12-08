@@ -5,7 +5,7 @@
 //     for thousands of typed sequences, the reference the Python port must
 //     match.
 //
-// One fix is applied to Google's layout data (not to the engine): see
+// Two fixes are applied to Google's layout data (not to the engine): see
 // fixLayout.
 //
 // Usage: node scripts/google_oracle.mjs
@@ -79,7 +79,7 @@ function makeSandbox() {
 }
 
 /**
- * Fix the consonant + y rules of gu_phone.js.
+ * Fix the consonant + y and the consonant + .D rules of gu_phone.js.
  *
  * In Google's file the plain rules (consonant + "y" gives the "ya" conjunct)
  * are commented out, and the nukta rules that follow them were written with a
@@ -87,6 +87,10 @@ function makeSandbox() {
  * z, J, f, Y). As is, vidyArthI gives "વિદ્ય઼આર્થી" and "વિદ્યાર્થી" cannot be
  * typed. Each such rule becomes two: "Y" with the nukta, as written, and "y"
  * without it, as in the commented-out lines.
+ *
+ * The consonant + ".D" rules (the nukta "Da") do not escape the dot, so it
+ * matches any key: vaDodarA gives "વ્ડ઼ઓદરા" instead of "વડોદરા". The dot is
+ * escaped, as in the "\.D" rule without a consonant.
  * @param {object} layout The raw layout.
  * @returns {object} The layout with the fixed rules, in the same order.
  */
@@ -97,6 +101,8 @@ function fixLayout(layout) {
     if (pattern.endsWith("y") && replacement.endsWith(NUKTA_YA)) {
       transform[`${pattern.slice(0, -1)}Y`] = replacement;
       transform[pattern] = replacement.slice(0, -1);
+    } else if (pattern.endsWith(".D") && !pattern.endsWith("\\.D")) {
+      transform[`${pattern.slice(0, -2)}\\.D`] = replacement;
     } else {
       transform[pattern] = replacement;
     }
@@ -196,6 +202,7 @@ const WORDS = [
   "mahArAShTra", "bhAShA", "dhanyavAd", "kShamA", "j~nAna", "patra", "sarkAr", "adAlat", "nyAy",
   "amadAvAd", "rAjkoT", "suprabhAt", "kAryAlay", "taiyAr", "auShadh", "R^iShi", "kR^iShNa",
   "sha.nkar", "ha.Ns", "a.ngrejI", "ka.ch", "Thak", "Dhol", "ghar", "jhaghaDo", "chaa", "Chokaro",
+  "vaDodarA", "vaDodaraa", "gaaDii", "vaDIl", "ka.D", "kaa.D", "k.D",
 ];
 const sequences = [];
 for (const a of PRINTABLE) sequences.push(a);

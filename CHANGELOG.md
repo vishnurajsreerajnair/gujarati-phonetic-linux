@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - `D` after a consonant and `a` gives ડ (`vaDodarA` વડોદરા, `gaaDii` ગાડી), no longer a joined ડ઼ (fix of Google's layout).
+- `f` gives ફ, the same as `ph` (`fariyAd` ફરિયાદ), no longer ફ઼.
 
 ## [1.0.0] - 2026-11-21
 

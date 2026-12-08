@@ -21,7 +21,7 @@ keyboard of ChromeOS: `kem Cho` gives **કેમ છો**.
 This package is Google's ChromeOS Gujarati Phonetic keyboard for Linux: the
 same engine and the same rules, as an IBus input method. The engine is a Python
 port of Google's code (google-input-tools, Apache 2.0), tested to give the same
-text as Google's code, key by key, on 41,820 typed sequences.
+text as Google's code, key by key, on 41,844 typed sequences.
 
 ## What is installed, and why
 
@@ -124,13 +124,13 @@ shown with ક):
 | `ch` | ચ | `Ch` | છ | `j` | જ | `jh` | ઝ | `~n` | ઞ |
 | `T` | ટ | `Th` | ઠ | `D` | ડ | `Dh` | ઢ | `N` | ણ |
 | `t` | ત | `th` | થ | `d` | દ | `dh` | ધ | `n` | ન |
-| `p` | પ | `ph` | ફ | `b` | બ | `bh` | ભ | `m` | મ |
+| `p` | પ | `ph` or `f` | ફ | `b` | બ | `bh` | ભ | `m` | મ |
 | `y` | ય | `r` | ર | `l` | લ | `L` | ળ | `v` or `w` | વ |
 | `sh` | શ | `Sh` | ષ | `s` | સ | `h` | હ | | |
 | `x` or `kSh` | ક્ષ | `j~n` or `GY` | જ્ઞ | | | | | | |
 
 **With nukta**: `q` ક઼, `Kh` ખ઼, `G` ગ઼, `z` or `J` જ઼, `.D` ડ઼, `Rh` ઢ઼,
-`f` ફ઼, `Y` ય઼, `R` ર઼.
+`Y` ય઼, `R` ર઼.
 
 **Signs**: `M` or `.n` ં (anusvara, કં), `.N` ઁ (candrabindu, કઁ), `H` ઃ
 (visarga, કઃ), `.h` ્ (visible virama, ક્), `OM` ૐ.
@@ -165,7 +165,7 @@ has no Gujarati digits and no ।).
 
 - `src/gujarati_phonetic/data/gu_phone.json`: the layout's 210 rules, as data.
 - `tests/data/google_oracle.json.gz`: what Google's engine commits and shows
-  after each key of 41,820 sequences. These are all the 95 keys, all pairs and
+  after each key of 41,844 sequences. These are all the 95 keys, all pairs and
   triples of the phonetic keys, common words with Space and Backspace, and
   random typing.
 
@@ -199,6 +199,9 @@ gives ય઼.
 The rules for a consonant followed by `.D` (ડ઼) do not escape the dot, so it
 matched any key: `vaDodarA` gave વ્ડ઼ઓદરા instead of વડોદરા. The generator
 escapes the dot in these three rules.
+
+`f` gave ફ઼, which Gujarati does not use and which takes no vowel sign:
+`fANaso` gave ફ઼આણસો. The generator makes `f` the same as `ph`: ફાણસો.
 
 The reference data is produced with the fixed rules, so the
 port still matches Google's engine.

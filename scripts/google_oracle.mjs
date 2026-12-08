@@ -5,7 +5,7 @@
 //     for thousands of typed sequences, the reference the Python port must
 //     match.
 //
-// Two fixes are applied to Google's layout data (not to the engine): see
+// Three changes are made to Google's layout data (not to the engine): see
 // fixLayout.
 //
 // Usage: node scripts/google_oracle.mjs
@@ -79,7 +79,7 @@ function makeSandbox() {
 }
 
 /**
- * Fix the consonant + y and the consonant + .D rules of gu_phone.js.
+ * Fix the consonant + y, the consonant + .D and the f rules of gu_phone.js.
  *
  * In Google's file the plain rules (consonant + "y" gives the "ya" conjunct)
  * are commented out, and the nukta rules that follow them were written with a
@@ -91,11 +91,15 @@ function makeSandbox() {
  * The consonant + ".D" rules (the nukta "Da") do not escape the dot, so it
  * matches any key: vaDodarA gives "વ્ડ઼ઓદરા" instead of "વડોદરા". The dot is
  * escaped, as in the "\.D" rule without a consonant.
+ *
+ * "f" gives the nukta "Pha", which Gujarati does not use and which takes no
+ * vowel sign: fANaso gives "ફ઼આણસો". It gives the plain "Pha", as "ph" does.
  * @param {object} layout The raw layout.
  * @returns {object} The layout with the fixed rules, in the same order.
  */
 function fixLayout(layout) {
   const NUKTA_YA = "\u0AAF\u0ABC";
+  const NUKTA_PHA = "\u0AAB\u0ABC";
   const transform = {};
   for (const [pattern, replacement] of Object.entries(layout.transform)) {
     if (pattern.endsWith("y") && replacement.endsWith(NUKTA_YA)) {
@@ -103,6 +107,8 @@ function fixLayout(layout) {
       transform[pattern] = replacement.slice(0, -1);
     } else if (pattern.endsWith(".D") && !pattern.endsWith("\\.D")) {
       transform[`${pattern.slice(0, -2)}\\.D`] = replacement;
+    } else if (pattern.endsWith("f") && replacement.endsWith(NUKTA_PHA)) {
+      transform[pattern] = replacement.slice(0, -1);
     } else {
       transform[pattern] = replacement;
     }
@@ -203,6 +209,7 @@ const WORDS = [
   "amadAvAd", "rAjkoT", "suprabhAt", "kAryAlay", "taiyAr", "auShadh", "R^iShi", "kR^iShNa",
   "sha.nkar", "ha.Ns", "a.ngrejI", "ka.ch", "Thak", "Dhol", "ghar", "jhaghaDo", "chaa", "Chokaro",
   "vaDodarA", "vaDodaraa", "gaaDii", "vaDIl", "ka.D", "kaa.D", "k.D",
+  "fANaso", "faaNaso", "sarf", "gAfal", "kaf", "fariyAd",
 ];
 const sequences = [];
 for (const a of PRINTABLE) sequences.push(a);
